@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HUNGRY SHARK: Ocean Rush</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Игровой интерфейс (HUD) -->
+    <div class="hud" id="hud">
+        <div class="hud-left">
+            <div class="bar-group">
+                <div class="bar-header">
+                    <span class="bar-label">СЫТОСТЬ</span>
+                    <span class="bar-val" id="hp-text">100%</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill hp-fill" id="hp-bar"></div></div>
+            </div>
+            <div class="bar-group">
+                <div class="bar-header">
+                    <span class="bar-label">РЫВОК (ЛКМ / ПРОБЕЛ)</span>
+                    <span class="bar-val" id="boost-text">100%</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill boost-fill" id="boost-bar"></div></div>
+            </div>
+            <div class="bar-group">
+                <div class="bar-header">
+                    <span class="bar-label">ЗОЛОТАЯ ЛИХОРАДКА</span>
+                    <span class="bar-val" id="gold-text">0%</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill gold-fill" id="gold-bar"></div></div>
+            </div>
+        </div>
+
+        <div class="hud-center" id="boss-hud">
+            <div class="boss-title">ВНИМАНИЕ: БАТИСКАФ-ОХОТНИК</div>
+            <div class="bar-bg boss-bar-bg"><div class="bar-fill boss-fill" id="boss-bar"></div></div>
+        </div>
+
+        <div class="hud-right">
+            <div class="stat-badge">ОЧКИ: <strong id="hud-score">0</strong></div>
+            <div class="stat-badge gold-badge">МОНЕТЫ: <strong id="hud-coins">0</strong></div>
+            <div class="combo-badge" id="hud-combo">КОМБО x1</div>
+            <button class="pause-btn" id="pause-btn" title="Пауза">II</button>
+        </div>
+    </div>
+
+    <!-- Главное меню -->
+    <div class="overlay active" id="menu-overlay">
+        <div class="menu-card">
+            <div class="top-tag">СИМУЛЯТОР ВЫЖИВАНИЯ</div>
+            <h1>HUNGRY SHARK</h1>
+            <p class="subtitle">Управляйте курсором, зажимайте кнопку для ускорения. Охотьтесь на косяки рыб, избегайте мин и атакуйте батискафы.</p>
+
+            <div class="bank-row">
+                <div class="bank-item">РЕКОРД: <strong id="menu-highscore">0</strong></div>
+                <div class="bank-item">БАНК: <strong id="menu-bank">0</strong></div>
+            </div>
+
+            <!-- Выбор вида акулы -->
+            <div class="section-label">ВЫБОР ХИЩНИКА</div>
+            <div class="sharks-grid" id="sharks-grid"></div>
+
+            <!-- Магазин улучшений -->
+            <div class="section-label">ЭВОЛЮЦИЯ И СНАРЯЖЕНИЕ</div>
+            <div class="upgrades-grid">
+                <div class="upg-card" id="upg-hp">
+                    <div class="upg-name">ЖИВУЧЕСТЬ</div>
+                    <div class="upg-desc">+25% к запасу сытости</div>
+                    <div class="upg-lvl">Уровень <span id="lvl-hp">1</span></div>
+                    <button class="upg-btn">КУПИТЬ (<span id="cost-hp">100</span>)</button>
+                </div>
+
+                <div class="upg-card" id="upg-speed">
+                    <div class="upg-name">ПЛАВНИКИ</div>
+                    <div class="upg-desc">+12% к скорости рывка</div>
+                    <div class="upg-lvl">Уровень <span id="lvl-speed">1</span></div>
+                    <button class="upg-btn">КУПИТЬ (<span id="cost-speed">100</span>)</button>
+                </div>
+
+                <div class="upg-card" id="upg-magnet">
+                    <div class="upg-name">МАГНИТ ДОБЫЧИ</div>
+                    <div class="upg-desc">Притягивает рыб издалека</div><div class="upg-lvl">Уровень <span id="lvl-magnet">1</span></div>
+                    <button class="upg-btn">КУПИТЬ (<span id="cost-magnet">150</span>)</button>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="start-btn">НАЧАТЬ ОХОТУ</button>
+        </div>
+    </div>
+
+    <!-- Пауза -->
+    <div class="overlay" id="pause-overlay">
+        <div class="menu-card small-card">
+            <h2>ПАУЗА</h2>
+            <p class="subtitle">Охота приостановлена</p>
+            <button class="btn-primary" id="resume-btn">ПРОДОЛЖИТЬ</button>
+            <button class="btn-secondary" id="quit-btn">ВЫЙТИ В МЕНЮ</button>
+        </div>
+    </div>
+
+    <!-- Экран окончания заплыва -->
+    <div class="overlay" id="gameover-overlay">
+        <div class="menu-card small-card">
+            <div class="top-tag danger-tag">ЗАПЛЫВ ЗАВЕРШЁН</div>
+            <h2>ОХОТА ОКОНЧЕНА</h2>
+            <p class="subtitle" id="death-reason">Акула погибла от голода</p>
+
+            <div class="results-box">
+                <div class="res-line"><span>Итоговый счёт:</span><strong id="end-score">0</strong></div>
+                <div class="res-line"><span>Добыто монет:</span><strong class="gold-text">+<span id="end-coins">0</span></strong></div>
+                <div class="res-line"><span>Съедено добычи:</span><strong id="end-eaten">0</strong></div>
+            </div>
+
+            <button class="btn-primary" id="restart-btn">В МЕНЮ И ПРОКАЧКУ</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
